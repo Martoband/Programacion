@@ -17,7 +17,7 @@ public class main {
             System.out.println(numeroActual);
         }*/
 
-        Operaciones op = new Operaciones(7);
+        Operaciones op = new Operaciones(15);
         op.rellenarDatos(3);
         System.out.println(Arrays.toString(op.getNumeros()));
        /* op.bubbleMayor();
@@ -27,6 +27,9 @@ public class main {
         op.invertirValores();
         System.out.println(Arrays.toString(op.getNumeros()));
         op.rotarDcha();
+        System.out.println(Arrays.toString(op.getNumeros()));
+
+op.sortParAscendente();
         System.out.println(Arrays.toString(op.getNumeros()));
 
 
