@@ -1,47 +1,109 @@
 package model;
 
+import util.Posiciones;
+
 import java.util.ArrayList;
+
 /*TODO->métodos-> Añadir equipos a la liga DONE
 Mostrar equipos DONE
 Crear Array de jugadores disponibles. Eliminarlos del Array de agentes libres si se han fichado.
-
-* 
 */
 public class Liga {
     private ArrayList<Equipo> liga;
     private String nombre;
-    private int nEquipos;
-    private ArrayList<Equipo> agenteLibre;
+    private int numeroEquipos;
+    private ArrayList<Jugador> agenteLibre = new ArrayList<>();
 
-    
-    
-    public Liga (){}
-    
-    public Liga (String nombre,int nEquipos){
-        this.nombre=nombre;
-        this.nEquipos=nEquipos;
+    private ArrayList<Partido> competicion;
+
+
+    public Liga() {
     }
-    
-    public void anyadirEquipo(Equipo equipo){
-        if( liga.size()<nEquipos && !estaEquipo(equipo)){
-          liga.add(equipo);
+
+    public Liga(String nombre, int numeroEquipos) {
+        this.nombre = nombre;
+        this.numeroEquipos = numeroEquipos;
+    }
+
+    public ArrayList<Partido> getCompeticion() {
+        return competicion;
+    }
+
+    public void crearJugadorCalidad(int id, String nombre, String apellido, int calidad, int precio, Posiciones posicion){
+    Jugador jugador = new Jugador(id, nombre,apellido,calidad,precio,posicion);
+    agenteLibre.add(jugador);
+        if (calidad > 90) {
+            jugador.setEstrella(true);
+        }
+        jugador.setDisponible(true);
+
+    }
+    public void crearJugador(int id, String nombre, String apellido, int precio, Posiciones posicion){
+        Jugador jugador = new Jugador(id, nombre,apellido,precio,posicion);
+        agenteLibre.add(jugador);
+        jugador.setCalidad((int) (Math.random() * 21) + 60);// 60-80
+        if (jugador.getCalidad() > 90) {
+            jugador.setEstrella(true);
+        }
+        jugador.setDisponible(true);
+
+    }
+
+    public Jugador buscarJugadorNombre(String nombreJugador){ //FILTRA POR NOMBRE
+        for(Jugador item:agenteLibre){
+            if(nombreJugador.equalsIgnoreCase(item.getNombre())){
+                return item;
+            }
+        } return null;
+    }
+    public Jugador buscarJugadorApellido(String apellidoJugador){
+        for(Jugador item:agenteLibre){
+            if(apellidoJugador.equalsIgnoreCase(item.getApellido())){
+                return item;
+            }
+        }return null;
+    }
+public void setCompeticion() {
+    this.competicion = new ArrayList<>();
+    //Inicializa y rellena el arrayList competicion con la ida y la vuelta de todos los equipos en Local y Visitante
+    for (int i = 0; i < liga.size(); i++) {
+        for (int j = 0; j < liga.size(); j++) {
+            if (i != j) {
+                competicion.add(new Partido(liga.get(i), liga.get(j)));
+            }
+        }
+
+    }
+}
+public void jugarCompeticion(ArrayList<Partido> competicion){
+        for (Partido item: competicion){
+            item.jugarPartido();
+        }
+}
+
+
+    public void anyadirEquipo(Equipo equipo) {
+        if (liga.size() < numeroEquipos && !estaEquipo(equipo)) {
+            liga.add(equipo);
         }
     }
 
-    public void mostrarEquipos(){
-        for (Equipo item : liga){
+    public void mostrarEquipos() {
+        for (Equipo item : liga) {
             System.out.println(item.getNombre());
         }
     }
 
-public boolean estaEquipo(Equipo equipo){
-        for (Equipo item : liga){
-            if (item.getCodigo().equals(equipo.getCodigo())){
+    public boolean estaEquipo(Equipo equipo) {
+        for (Equipo item : liga) {
+            if (item.getCodigo().equals(equipo.getCodigo())) {
                 return true;
             }
-        }return false;
+        }
+        return false;
 
-}
+    }
+
     public ArrayList<Equipo> getLiga() {
         return liga;
     }
@@ -59,18 +121,18 @@ public boolean estaEquipo(Equipo equipo){
     }
 
     public int getnEquipos() {
-        return nEquipos;
+        return numeroEquipos;
     }
 
     public void setnEquipos(int nEquipos) {
-        this.nEquipos = nEquipos;
+        this.numeroEquipos = nEquipos;
     }
 
-    public ArrayList<Equipo> getAgenteLibre() {
+    public ArrayList<Jugador> getAgenteLibre() {
         return agenteLibre;
     }
 
-    public void setAgenteLibre(ArrayList<Equipo> agenteLibre) {
+    public void setAgenteLibre(ArrayList<Jugador> agenteLibre) {
         this.agenteLibre = agenteLibre;
     }
 }
