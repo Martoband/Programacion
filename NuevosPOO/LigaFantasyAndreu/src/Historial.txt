@@ -1,0 +1,41 @@
+Fichero para colgar Historial de cambios, TODOs y avances con fecha.
+
+TAREAS:
+
+LIGA
+    -->>MostrarJugador desde menú Iterativo, para ver agenteLibre Disponible. Quizá cruzarlo con salarios asumibles
+   # Llamada a métodos buscarJugador por nombre y/o apellido + mostrarDatos de clase Jugador.
+    Conteo STATS final de temporada (goles individual/equipo, perdidas, paradas, robos, etc)(11/12/2026)
+
+PARTIDO->>VARIABLE CLIMA // VARIABLE FECHA / HORA(11/12/2026)
+          PRINTS del partido, PACKAGE VIEW (05/12/2026)
+
+JUGADOR->>LESION / DISPONIBLE (boolean)(25/11/2026) . Creado el 12/12/2026.
+Hace falta un método para el Descanso/Sanción (1 partido), pero para eso hay que gestionar los cambios en el equipo primero.
+
+EQUIPO->>Doble de fichas que de jugadores, para cubrir bajas y/o cambios(05/12/2026)
+
+------------------------------------
+CREAR: 5 EQUIPOS (VALENCIA, VALLADOLID, VALDERROBLES, VALDEPENYAS, VALDERROBLES), para forzar id VAL+autogenerativo (12/12/2026)
+    ->>FORMATO COPA: ->ELEGIR SI ES A 1 PARTIDO O IDA Y VUELTA (Gol Visitante en Campo Local vale *2) (12/12/2026)
+
+-------------------------------------
+
+Inicio - 25/11/26 :
+        Creación de proyecto sobre las bases que dió el profesor (Clases jugador, Equipo, y ENUM posiciones)
+
+
+30/11/26:
+    Primera prueba Partido relativamente aleatorio como CLASE
+
+05/12/26
+    Traslado funcionalidad Partido a un método propio en la clase Partido ( jugarPartido )
+    Creación de otros métodos complementarios y otros atributos (regates, robos, paradas)
+
+11/12/26
+    Creación método setCompeticion()
+    REPARACION método jugarPartido, eliminación de entrada de equipos por parámetros.
+    Traslado "Constructor" Jugador a Clase Liga -> Todos los Jugadores "nacen" agentes Libres. Premisa de Negocio.
+
+12/12/2026
+    Metodo buscarJugador en agenteLibre , para filtrar para poder realizar fichajes en los menús iterativos.(11/12/26)
